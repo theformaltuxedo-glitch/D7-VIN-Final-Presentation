@@ -3,209 +3,244 @@ const DECK = {
   "transition": "fade",
   "slides": [
     {
-      "img": "assets/pages/artboard-1-p001.jpg",
-      "pdf": "assets/pdfs/Artboard 1.pdf",
+      "img": "assets/media/title-gif-3.gif"
+    },
+    {
+      "img": "assets/pages/1p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/1P.pdf",
       "page": 1,
-      "overlays": [
-        {
-          "image": "assets/media/130849-shutterstock-154269866-5.jpg",
-          "x": 0.607260317189223,
-          "y": 0.04370948427435711,
-          "w": 0.2905067140523274,
-          "h": 0.8941151088054966,
-          "vr": 0.6498194945848376,
-          "cl": 0,
-          "ct": 0,
-          "cr": 0,
-          "cb": 0
-        },
-        {
-          "image": "assets/media/130849-shutterstock-154269866-4.jpg",
-          "x": 0.30168338833107494,
-          "y": 0.04715587636495644,
-          "w": 0.28672961210404707,
-          "h": 0.882490028364678,
-          "vr": 0.6498194945848376,
-          "cl": 0,
-          "ct": 0,
-          "cr": 0,
-          "cb": 0
-        },
-        {
-          "image": "assets/media/130849-shutterstock-154269866-3.jpg",
-          "x": -0.005616802306416369,
-          "y": 0.037965555886952496,
-          "w": 0.29510183046863364,
-          "h": 0.9082578559979058,
-          "vr": 0.6498194945848376,
-          "cl": 0,
-          "ct": 0,
-          "cr": 0,
-          "cb": 0
-        }
-      ]
+      "ar": 2
     },
     {
-      "img": "assets/pages/artboard-2-p001.jpg",
-      "pdf": "assets/pdfs/Artboard 2.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/artboard-4-p001.jpg",
-      "pdf": "assets/pdfs/Artboard 4.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/artboard-5-p001.jpg",
-      "pdf": "assets/pdfs/Artboard 5.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/artboard-7-p001.jpg",
-      "pdf": "assets/pdfs/Artboard 7.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/artboard-8-p001.jpg",
-      "pdf": "assets/pdfs/Artboard 8.pdf",
+      "img": "assets/pages/2p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/2P.pdf",
       "page": 1,
-      "overlays": [
-        {
-          "video": "assets/media/recording-3.mp4",
-          "x": 0.44600612545532226,
-          "y": 0.3697336676370901,
-          "w": 0.4,
-          "h": 0.38023133543638277,
-          "vr": 2.103982300884956,
-          "cl": 0,
-          "ct": 0,
-          "cr": 0.5291848784727395,
-          "cb": 0,
-          "autoplay": true,
-          "loop": false,
-          "muted": false
-        }
-      ]
+      "ar": 2
     },
     {
-      "video": "assets/media/recording-2.mp4",
+      "img": "assets/pages/3p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/3P.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/4p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/4P.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/5p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/5P.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/6p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/6P.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/7p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/7P.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/8p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/8P.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/9p-p001-2.jpg",
+      "pdf": "FINAL PDFS/PRECEDENT/9P.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/media/1client.png"
+    },
+    {
+      "img": "assets/pages/2client-p001-2.jpg",
+      "pdf": "FINAL PDFS/CLIENT/2CLIENT.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/3client-p001-2.jpg",
+      "pdf": "FINAL PDFS/CLIENT/3CLIENT.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/4client-p001-2.jpg",
+      "pdf": "FINAL PDFS/CLIENT/4CLIENT.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/5client-p001-2.jpg",
+      "pdf": "FINAL PDFS/CLIENT/5CLIENT.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/6client-p001-2.jpg",
+      "pdf": "FINAL PDFS/CLIENT/6CLIENT.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/atrium-kit-p001-2.jpg",
+      "pdf": "FINAL PDFS/ATRIUM KIT.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/1w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/1W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/2w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/2W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/3w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/3W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/4w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/4W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/5w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/5W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/6w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/6W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/7w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/7W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/8w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/8W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/9w-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/9W.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/w10-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/W10.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/w11-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/W11.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/w12-p001-2.jpg",
+      "pdf": "FINAL PDFS/WORKFLOW/W12.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/kitbash-cover-p001-2.jpg",
+      "pdf": "FINAL PDFS/KITBASH COVER.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "video": "assets/media/floorplates-final.mp4",
       "autoplay": true
     },
     {
-      "img": "assets/pages/artboard-18-p001.jpg",
-      "pdf": "assets/pdfs/Artboard 18.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/beeah-intro-p001.jpg",
-      "pdf": "assets/pdfs/beeah intro.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/ceo-vs-normal-scale-p001.jpg",
-      "pdf": "assets/pdfs/ceo vs normal scale.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/dome-chunk-p001.jpg",
-      "pdf": "assets/pdfs/dome chunk.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/fillet-p001.jpg",
-      "pdf": "assets/pdfs/fillet.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/first-p001.jpg",
-      "pdf": "assets/pdfs/FIRST.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/hui-p001.jpg",
-      "pdf": "assets/pdfs/hui.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/lounge-chunk-p001.jpg",
-      "pdf": "assets/pdfs/lounge chunk.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/office-chunk-p001.jpg",
-      "pdf": "assets/pdfs/office chunk.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/parts-of-an-office-p001.jpg",
-      "pdf": "assets/pdfs/PARTS OF AN OFFICE.pdf",
-      "page": 1
-    },
-    {
-      "video": "assets/media/recording.mp4",
+      "video": "assets/media/kitbashing-final.mp4",
       "autoplay": true
     },
     {
-      "img": "assets/pages/parts-of-an-office2-p001.jpg",
-      "pdf": "assets/pdfs/PARTS OF AN OFFICE2.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/prec-intros-p001.jpg",
-      "pdf": "assets/pdfs/prec intros.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/program-blocks-p001.jpg",
-      "pdf": "assets/pdfs/program blocks.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/roof-chunk-diagram-p001.jpg",
-      "pdf": "assets/pdfs/roof chunk diagram.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/scale-intro-p001.jpg",
-      "pdf": "assets/pdfs/scale intro.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/seconnect2-p001.jpg",
-      "pdf": "assets/pdfs/SECONNECT2.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/sources-p001.jpg",
-      "pdf": "assets/pdfs/sources.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/tenjin-scale-comp-plans-p001.jpg",
-      "pdf": "assets/pdfs/TENJIN SCALE COMP PLANS.pdf",
-      "page": 1
-    },
-    {
-      "img": "assets/pages/climate-p001.jpg",
-      "pdf": "assets/pdfs/climate.pdf",
+      "img": "assets/pages/balloon-cover-p001-2.jpg",
+      "pdf": "FINAL PDFS/BALLOON COVER.pdf",
       "page": 1,
       "ar": 2
     },
     {
-      "img": "assets/pages/shadow-hyp-p001.jpg",
-      "pdf": "assets/pdfs/shadow-hyp.pdf",
+      "video": "assets/media/balloon-1.mp4",
+      "autoplay": true
+    },
+    {
+      "video": "assets/media/balloon-2.mp4",
+      "autoplay": true
+    },
+    {
+      "video": "assets/media/balloon-3.mp4",
+      "autoplay": true
+    },
+    {
+      "img": "assets/pages/site-axo-p001.jpg",
+      "pdf": "assets/pdfs/site-axo.pdf",
       "page": 1,
       "ar": 2
     },
     {
-      "img": "assets/pages/shadow-sstudy-p001.jpg",
-      "pdf": "assets/pdfs/shadow-sstudy.pdf",
+      "img": "assets/pages/site1-p001-2.jpg",
+      "pdf": "FINAL PDFS/SITE1.pdf",
       "page": 1,
       "ar": 2
     },
     {
-      "img": "assets/pages/site-overview-p001.jpg",
-      "pdf": "assets/pdfs/site-overview.pdf",
+      "img": "assets/pages/site2-p001-2.jpg",
+      "pdf": "FINAL PDFS/SITE2.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/1-facade-p001-2.jpg",
+      "pdf": "FINAL PDFS/FACADE/1_Facade.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/2-facade-p001-2.jpg",
+      "pdf": "FINAL PDFS/FACADE/2_Facade.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/1-section-p001.jpg",
+      "pdf": "assets/pdfs/1-section.pdf",
+      "page": 1,
+      "ar": 2
+    },
+    {
+      "img": "assets/pages/2-section-p001.jpg",
+      "pdf": "assets/pdfs/2-section.pdf",
       "page": 1,
       "ar": 2
     }
@@ -322,6 +357,150 @@ const DECK = {
     {
       "key": "SITE OVERVIEW.pdf|3455846",
       "name": "SITE OVERVIEW.pdf"
+    },
+    {
+      "key": "ATRIUM KIT.pdf|1386392",
+      "name": "FINAL PDFS/ATRIUM KIT.pdf"
+    },
+    {
+      "key": "BALLOON COVER.pdf|170500",
+      "name": "FINAL PDFS/BALLOON COVER.pdf"
+    },
+    {
+      "key": "2CLIENT.pdf|189713",
+      "name": "FINAL PDFS/CLIENT/2CLIENT.pdf"
+    },
+    {
+      "key": "3CLIENT.pdf|314416",
+      "name": "FINAL PDFS/CLIENT/3CLIENT.pdf"
+    },
+    {
+      "key": "4CLIENT.pdf|1500429",
+      "name": "FINAL PDFS/CLIENT/4CLIENT.pdf"
+    },
+    {
+      "key": "5CLIENT.pdf|73068",
+      "name": "FINAL PDFS/CLIENT/5CLIENT.pdf"
+    },
+    {
+      "key": "6CLIENT.pdf|3029782",
+      "name": "FINAL PDFS/CLIENT/6CLIENT.pdf"
+    },
+    {
+      "key": "1_Facade.pdf|3507920",
+      "name": "FINAL PDFS/FACADE/1_Facade.pdf"
+    },
+    {
+      "key": "2_Facade.pdf|6561556",
+      "name": "FINAL PDFS/FACADE/2_Facade.pdf"
+    },
+    {
+      "key": "KITBASH COVER.pdf|999546",
+      "name": "FINAL PDFS/KITBASH COVER.pdf"
+    },
+    {
+      "key": "1P.pdf|1228043",
+      "name": "FINAL PDFS/PRECEDENT/1P.pdf"
+    },
+    {
+      "key": "2P.pdf|2912007",
+      "name": "FINAL PDFS/PRECEDENT/2P.pdf"
+    },
+    {
+      "key": "3P.pdf|1592247",
+      "name": "FINAL PDFS/PRECEDENT/3P.pdf"
+    },
+    {
+      "key": "4P.pdf|2340060",
+      "name": "FINAL PDFS/PRECEDENT/4P.pdf"
+    },
+    {
+      "key": "5P.pdf|9535089",
+      "name": "FINAL PDFS/PRECEDENT/5P.pdf"
+    },
+    {
+      "key": "6P.pdf|998215",
+      "name": "FINAL PDFS/PRECEDENT/6P.pdf"
+    },
+    {
+      "key": "7P.pdf|2016617",
+      "name": "FINAL PDFS/PRECEDENT/7P.pdf"
+    },
+    {
+      "key": "8P.pdf|181282",
+      "name": "FINAL PDFS/PRECEDENT/8P.pdf"
+    },
+    {
+      "key": "9P.pdf|1246288",
+      "name": "FINAL PDFS/PRECEDENT/9P.pdf"
+    },
+    {
+      "key": "SITE1.pdf|3284916",
+      "name": "FINAL PDFS/SITE1.pdf"
+    },
+    {
+      "key": "SITE2.pdf|5017578",
+      "name": "FINAL PDFS/SITE2.pdf"
+    },
+    {
+      "key": "1W.pdf|1383606",
+      "name": "FINAL PDFS/WORKFLOW/1W.pdf"
+    },
+    {
+      "key": "2W.pdf|2953964",
+      "name": "FINAL PDFS/WORKFLOW/2W.pdf"
+    },
+    {
+      "key": "3W.pdf|3246920",
+      "name": "FINAL PDFS/WORKFLOW/3W.pdf"
+    },
+    {
+      "key": "4W.pdf|2042224",
+      "name": "FINAL PDFS/WORKFLOW/4W.pdf"
+    },
+    {
+      "key": "5W.pdf|3989651",
+      "name": "FINAL PDFS/WORKFLOW/5W.pdf"
+    },
+    {
+      "key": "6W.pdf|904846",
+      "name": "FINAL PDFS/WORKFLOW/6W.pdf"
+    },
+    {
+      "key": "7W.pdf|620119",
+      "name": "FINAL PDFS/WORKFLOW/7W.pdf"
+    },
+    {
+      "key": "8W.pdf|1138650",
+      "name": "FINAL PDFS/WORKFLOW/8W.pdf"
+    },
+    {
+      "key": "9W.pdf|703428",
+      "name": "FINAL PDFS/WORKFLOW/9W.pdf"
+    },
+    {
+      "key": "W10.pdf|1565873",
+      "name": "FINAL PDFS/WORKFLOW/W10.pdf"
+    },
+    {
+      "key": "W11.pdf|2124559",
+      "name": "FINAL PDFS/WORKFLOW/W11.pdf"
+    },
+    {
+      "key": "W12.pdf|694186",
+      "name": "FINAL PDFS/WORKFLOW/W12.pdf"
+    },
+    {
+      "key": "SITE AXO.pdf|494872",
+      "name": "SITE AXO.pdf"
+    },
+    {
+      "key": "1_Section.pdf|131862",
+      "name": "1_Section.pdf"
+    },
+    {
+      "key": "2_Section.pdf|120026",
+      "name": "2_Section.pdf"
     }
   ]
 };
