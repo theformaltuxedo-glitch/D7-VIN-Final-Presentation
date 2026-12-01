@@ -240,13 +240,15 @@ const DECK = {
       "video": "assets/media/floorplates-final.mp4",
       "autoplay": true,
       "tpl": false,
-      "tr": "none"
+      "tr": "none",
+      "loop": true
     },
     {
       "video": "assets/media/kitbashing-final.mp4",
       "autoplay": true,
       "tpl": false,
-      "tr": "none"
+      "tr": "none",
+      "loop": true
     },
     {
       "img": "assets/pages/balloon-cover-p001-2.jpg",
@@ -260,19 +262,22 @@ const DECK = {
       "video": "assets/media/balloon-1.mp4",
       "autoplay": true,
       "tpl": false,
-      "tr": "none"
+      "tr": "none",
+      "loop": true
     },
     {
       "video": "assets/media/balloon-2.mp4",
       "autoplay": true,
       "tpl": false,
-      "tr": "none"
+      "tr": "none",
+      "loop": true
     },
     {
       "video": "assets/media/balloon-3.mp4",
       "autoplay": true,
       "tpl": false,
-      "tr": "none"
+      "tr": "none",
+      "loop": true
     },
     {
       "img": "assets/pages/site-axo-p001.jpg",
