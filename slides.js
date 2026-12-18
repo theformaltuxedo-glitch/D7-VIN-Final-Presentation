@@ -326,12 +326,10 @@ const DECK = {
       "tpl": false
     },
     {
-      "img": "assets/pages/2-section-p001.jpg",
-      "pdf": "assets/pdfs/2-section.pdf",
+      "img": "assets/pages/artboard-2-p001-2.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/Artboard 2.pdf",
       "page": 1,
-      "ar": 2,
-      "tr": "none",
-      "tpl": false
+      "ar": 2
     },
     {
       "img": "assets/pages/1-p001.jpg",
@@ -349,12 +347,10 @@ const DECK = {
       "tr": "none"
     },
     {
-      "img": "assets/pages/1-section-p001.jpg",
-      "pdf": "assets/pdfs/1-section.pdf",
+      "img": "assets/pages/artboard-1-p001-2.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/Artboard 1.pdf",
       "page": 1,
-      "ar": 2,
-      "tr": "none",
-      "tpl": false
+      "ar": 2
     },
     {
       "img": "assets/pages/2-p001.jpg",
@@ -675,6 +671,14 @@ const DECK = {
     {
       "key": "ATRIUM RENDER.pdf|755249",
       "name": "FINAL PDFS/REVISED PDFS/ATRIUM RENDER.pdf"
+    },
+    {
+      "key": "Artboard 1.pdf|535372",
+      "name": "FINAL PDFS/REVISED PDFS/Artboard 1.pdf"
+    },
+    {
+      "key": "Artboard 2.pdf|572862",
+      "name": "FINAL PDFS/REVISED PDFS/Artboard 2.pdf"
     }
   ]
 };
