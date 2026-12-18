@@ -1,6 +1,6 @@
 /* Written by the editor. Change slides in Edit mode instead of here. */
 const DECK = {
-  "transition": "fade",
+  "transition": "none",
   "slides": [
     {
       "img": "assets/media/title-gif-3.gif",
@@ -125,12 +125,18 @@ const DECK = {
       "tpl": false
     },
     {
-      "img": "assets/pages/atrium-kit-p001-2.jpg",
-      "pdf": "FINAL PDFS/ATRIUM KIT.pdf",
+      "img": "assets/pages/atrium-kit-p001-6.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/ATRIUM KIT.pdf",
       "page": 1,
       "ar": 2,
-      "tr": "none",
-      "tpl": false
+      "tr": "none"
+    },
+    {
+      "img": "assets/pages/atrium-render-p001.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/ATRIUM RENDER.pdf",
+      "page": 1,
+      "ar": 2,
+      "tr": "none"
     },
     {
       "img": "assets/pages/1w-p001-2.jpg",
@@ -336,12 +342,11 @@ const DECK = {
       "tpl": false
     },
     {
-      "img": "assets/pages/5-p001.jpg",
-      "pdf": "assets/pdfs/5.pdf",
+      "img": "assets/pages/retail-render-p001-3.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/RETAIL RENDER.pdf",
       "page": 1,
       "ar": 2,
-      "tr": "none",
-      "tpl": false
+      "tr": "none"
     },
     {
       "img": "assets/pages/1-section-p001.jpg",
@@ -360,20 +365,18 @@ const DECK = {
       "tpl": false
     },
     {
-      "img": "assets/pages/4-p001.jpg",
-      "pdf": "assets/pdfs/4.pdf",
+      "img": "assets/pages/oasis-render-p001-3.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/OASIS RENDER.pdf",
       "page": 1,
       "ar": 2,
-      "tr": "none",
-      "tpl": false
+      "tr": "none"
     },
     {
-      "img": "assets/pages/3-p001.jpg",
-      "pdf": "assets/pdfs/3.pdf",
+      "img": "assets/pages/f5-plan-p001-3.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/F5 PLAN.pdf",
       "page": 1,
       "ar": 2,
-      "tr": "none",
-      "tpl": false
+      "tr": "none"
     }
   ],
   "sources": [
@@ -652,6 +655,26 @@ const DECK = {
     {
       "key": "4.pdf|670089",
       "name": "4.pdf"
+    },
+    {
+      "key": "ATRIUM KIT.pdf|1110531",
+      "name": "FINAL PDFS/REVISED PDFS/ATRIUM KIT.pdf"
+    },
+    {
+      "key": "F5 PLAN.pdf|765768",
+      "name": "FINAL PDFS/REVISED PDFS/F5 PLAN.pdf"
+    },
+    {
+      "key": "OASIS RENDER.pdf|1494792",
+      "name": "FINAL PDFS/REVISED PDFS/OASIS RENDER.pdf"
+    },
+    {
+      "key": "RETAIL RENDER.pdf|543648",
+      "name": "FINAL PDFS/REVISED PDFS/RETAIL RENDER.pdf"
+    },
+    {
+      "key": "ATRIUM RENDER.pdf|755249",
+      "name": "FINAL PDFS/REVISED PDFS/ATRIUM RENDER.pdf"
     }
   ]
 };

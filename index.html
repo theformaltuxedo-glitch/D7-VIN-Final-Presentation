@@ -188,6 +188,7 @@ select{background:#0a0f10;color:#fff;border:1px solid #2a3639;padding:7px 8px;fo
     <button class="btn" id="addPdf">+ PDF</button>
     <button class="btn" id="addMedia">+ Video / GIF / image</button>
     <button class="btn" id="tplBtn">Template</button>
+    <button class="btn" id="pdfBtn">Save as PDF</button>
     <label class="f">Default transition <select id="defTr"></select></label>
     <label class="f">Placeholder image
       <select id="quality">
@@ -855,6 +856,140 @@ $("undoBtn").onclick = undo;
 /* Slide 1 is the Loading Screen: the buffer shown until the first click goes full-screen.
    Starting from the editor already has that click, so skip it unless it is the only slide. */
 $("presentBtn").onclick = () => enterPresent(sel.size ? Math.min(...sel) : (SL().length>1 ? 1 : 0));
+
+/* ---------- save the whole deck as one PDF ----------
+   PDF slides are copied in as the original vector pages, so nothing is turned into a picture.
+   Images on top are embedded at full size (cropped by clipping), videos become a still frame,
+   and the template text is drawn as real text (never on slide 1, the Loading Screen). */
+let pdfLibReady = null;
+function loadPdfLib(){
+  if(window.PDFLib) return Promise.resolve();
+  if(pdfLibReady) return pdfLibReady;
+  const tag = src => new Promise((res,rej)=>{ const t=document.createElement("script"); t.src=src; t.onload=res; t.onerror=()=>{ t.remove(); rej(new Error("load failed")); }; document.head.appendChild(t); });
+  pdfLibReady = tag("lib/pdf-lib.min.js").catch(()=>tag("https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js")).catch(()=>{ pdfLibReady=null; throw new Error("Could not load the PDF tools. Check your internet connection."); });
+  return pdfLibReady;
+}
+async function projectBytes(path){
+  if(location.protocol!=="file:"){ try{ const r = await fetch(encodeURI(path)); if(r.ok) return await r.arrayBuffer(); }catch(e){} }
+  if(!dir) throw new Error("Connect your folder first");
+  return readProjectFile(path);
+}
+async function embedImageFile(out, path, cache){
+  const key = "i:"+path; if(cache.has(key)) return cache.get(key);
+  const pr = (async()=>{
+    const bytes = new Uint8Array(await projectBytes(path)), ext = path.split(".").pop().toLowerCase();
+    if(ext==="png") return out.embedPng(bytes);
+    if(ext==="jpg" || ext==="jpeg") return out.embedJpg(bytes);
+    const type = ext==="svg" ? "image/svg+xml" : ext==="gif" ? "image/gif" : ext==="webp" ? "image/webp" : "image/png";
+    const url = URL.createObjectURL(new Blob([bytes],{type}));
+    try{
+      const im = await new Promise((res,rej)=>{ const i = new Image(); i.onload = ()=>res(i); i.onerror = ()=>rej(new Error("Could not read "+path)); i.src = url; });
+      const c = document.createElement("canvas"); c.width = im.naturalWidth || 1920; c.height = im.naturalHeight || 1080;
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      const blob = await new Promise(r=>c.toBlob(r,"image/png"));
+      return out.embedPng(new Uint8Array(await blob.arrayBuffer()));
+    } finally { URL.revokeObjectURL(url); }
+  })();
+  cache.set(key,pr); return pr;
+}
+async function embedVideoFrame(out, path, cache){
+  const key = "v:"+path; if(cache.has(key)) return cache.get(key);
+  const pr = (async()=>{
+    const bytes = await projectBytes(path);
+    const url = URL.createObjectURL(new Blob([bytes],{type: /\.webm$/i.test(path) ? "video/webm" : "video/mp4"}));
+    try{
+      const v = document.createElement("video"); v.muted = true; v.preload = "auto"; v.playsInline = true; v.src = url;
+      await new Promise((res,rej)=>{ v.onloadeddata = res; v.onerror = ()=>rej(new Error("Could not read "+path)); setTimeout(()=>rej(new Error("Video took too long: "+path)),30000); });
+      await new Promise(res=>{ v.onseeked = res; v.currentTime = Math.min(0.1,(v.duration||1)/2); setTimeout(res,4000); });
+      const c = document.createElement("canvas"); c.width = v.videoWidth || 1920; c.height = v.videoHeight || 1080;
+      c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+      const blob = await new Promise(r=>c.toBlob(r,"image/jpeg",0.95));
+      return out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+    } finally { URL.revokeObjectURL(url); }
+  })();
+  cache.set(key,pr); return pr;
+}
+function drawOverlayOnPage(page, img, o, W, H){
+  const g = ovGeom(o), P = PDFLib, cropped = g.l || g.t || g.r || g.b;
+  if(cropped) page.pushOperators(P.pushGraphicsState(), P.rectangle(g.vx*W, H-(g.vy+g.vh)*H, g.vw*W, g.vh*H), P.clip(), P.endPath());
+  page.drawImage(img,{x:o.x*W, y:H-(o.y+o.h)*H, width:o.w*W, height:o.h*H});
+  if(cropped) page.pushOperators(P.popGraphicsState());
+}
+const pdfSafe = t => String(t||"").replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,"-").replace(/\u2026/g,"...").replace(/[^\x0A\x20-\x7E\xA0-\xFF]/g,"?");
+function drawTemplateOnPage(page, fonts, t, W, H, n){
+  const size = (t.size||1.1)/100*W, font = fonts[(t.bold?"b":"")+(t.it?"i":"") || "r"], ls = (t.ls||0)*size;
+  const hex = /^#[0-9a-f]{6}$/i.test(t.color||"") ? t.color : "#ffffff";
+  const color = PDFLib.rgb(parseInt(hex.slice(1,3),16)/255, parseInt(hex.slice(3,5),16)/255, parseInt(hex.slice(5,7),16)/255);
+  let text = pdfSafe(String(t.text||"").replace(/\{n\}/g, n)); if(t.caps) text = text.toUpperCase();
+  const lines = text.split("\n"), al = t.align || "left";
+  lines.forEach((ln,k)=>{
+    const w = font.widthOfTextAtSize(ln,size) + ls*Math.max(0,ln.length-1);
+    let x = t.x*W - (al==="center" ? w/2 : al==="right" ? w : 0);
+    const y = H - t.y*H - size*(0.97 + 1.25*k), opts = {size, font, color, opacity: t.op==null ? 1 : t.op};
+    if(ls>0){ for(const ch of ln){ page.drawText(ch,{...opts,x,y}); x += font.widthOfTextAtSize(ch,size) + ls; } }
+    else page.drawText(ln,{...opts,x,y});
+  });
+}
+async function savePdf(){
+  const S = SL(); if(!S.length){ toast("Nothing to save yet."); return; }
+  if(location.protocol==="file:" && needsFolder()) return;
+  try{ if(dir && await dir.queryPermission({mode:"read"})!=="granted") await dir.requestPermission({mode:"read"}); }catch(e){}
+  let fh = null;
+  if(window.showSaveFilePicker){
+    try{ fh = await showSaveFilePicker({suggestedName:"D7 VIN Final Presentation.pdf", types:[{description:"PDF",accept:{"application/pdf":[".pdf"]}}]}); }
+    catch(e){ if(e && e.name==="AbortError") return; fh = null; }
+  }
+  busy("Preparing the PDF...", 0);
+  const notes = [];
+  try{
+    await loadPdfLib();
+    const {PDFDocument,StandardFonts} = PDFLib, out = await PDFDocument.create();
+    out.setTitle("D7 VIN Final Presentation");
+    const fonts = {r:await out.embedFont(StandardFonts.Helvetica), b:await out.embedFont(StandardFonts.HelveticaBold), i:await out.embedFont(StandardFonts.HelveticaOblique), bi:await out.embedFont(StandardFonts.HelveticaBoldOblique)};
+    const srcDocs = new Map(), cache = new Map(), first = 0;
+    let made = 0;
+    for(let i=first;i<S.length;i++){
+      const s = S[i]; busy("Page "+(i-first+1)+" of "+(S.length-first), (i-first)/(S.length-first));
+      await new Promise(r=>setTimeout(r,0));
+      let page = null, W = 0, H = 0;
+      if(s.pdf){
+        try{
+          let src = srcDocs.get(s.pdf);
+          if(!src){ src = await PDFDocument.load(await projectBytes(s.pdf),{ignoreEncryption:true}); srcDocs.set(s.pdf,src); }
+          const [ep] = await out.embedPdf(src,[(s.page||1)-1]);
+          W = ep.width; H = ep.height; page = out.addPage([W,H]); page.drawPage(ep,{x:0,y:0,width:W,height:H});
+        }catch(e){ console.warn(e); notes.push("Slide "+(i+1)+": used the picture instead of the PDF"); }
+      }
+      if(!page && s.img){
+        try{ const im = await embedImageFile(out,s.img,cache); W = 1920; H = W*im.height/im.width; page = out.addPage([W,H]); page.drawImage(im,{x:0,y:0,width:W,height:H}); }
+        catch(e){ console.warn(e); }
+      }
+      if(!page && s.video){
+        try{ const im = await embedVideoFrame(out,s.video,cache); W = 1920; H = W*im.height/im.width; page = out.addPage([W,H]); page.drawImage(im,{x:0,y:0,width:W,height:H}); notes.push("Slide "+(i+1)+": video saved as a still frame"); }
+        catch(e){ console.warn(e); }
+      }
+      if(!page){ notes.push("Slide "+(i+1)+" could not be added"); continue; }
+      made++;
+      for(const o of (s.overlays||[])){
+        try{
+          const im = o.image ? await embedImageFile(out,o.image,cache) : await embedVideoFrame(out,o.video,cache);
+          drawOverlayOnPage(page,im,o,W,H);
+          if(o.video) notes.push("Slide "+(i+1)+": a video on top is shown as a still frame");
+        }catch(e){ console.warn(e); notes.push("Slide "+(i+1)+": could not add "+(o.image||o.video)); }
+      }
+      if(tplOn(s,i)) for(const t of tplItems()){ try{ drawTemplateOnPage(page,fonts,t,W,H,i+1); }catch(e){ console.warn(e); } }
+    }
+    busy("Saving the PDF...", 1);
+    const bytes = await out.save();
+    if(fh){ const w = await fh.createWritable(); await w.write(bytes); await w.close(); }
+    else{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})); a.download = "D7 VIN Final Presentation.pdf"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); }
+    const uniq = [...new Set(notes)];
+    toast("Saved a "+made+"-page PDF ("+(bytes.length/1048576).toFixed(1)+" MB)."+(uniq.length ? " Note: "+uniq.slice(0,3).join("; ")+(uniq.length>3 ? "; and "+(uniq.length-3)+" more" : "")+"." : ""));
+    window.__lastPdf = {pages:made, notes:uniq};
+  }catch(e){ console.error(e); toast("Could not save the PDF: "+e.message); }
+  finally{ unbusy(); }
+}
+$("pdfBtn").onclick = savePdf;
 
 /* ---------- template editor ---------- */
 let tplSel = -1, tplPrev = 1;
