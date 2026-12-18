@@ -326,8 +326,8 @@ const DECK = {
       "tpl": false
     },
     {
-      "img": "assets/pages/artboard-2-p001-2.jpg",
-      "pdf": "FINAL PDFS/REVISED PDFS/Artboard 2.pdf",
+      "img": "assets/pages/section-2-pink-p001.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/section 2 pink.pdf",
       "page": 1,
       "ar": 2
     },
@@ -347,8 +347,8 @@ const DECK = {
       "tr": "none"
     },
     {
-      "img": "assets/pages/artboard-1-p001-2.jpg",
-      "pdf": "FINAL PDFS/REVISED PDFS/Artboard 1.pdf",
+      "img": "assets/pages/section-1-pink-p001.jpg",
+      "pdf": "FINAL PDFS/REVISED PDFS/section 1 pink.pdf",
       "page": 1,
       "ar": 2
     },
@@ -679,6 +679,22 @@ const DECK = {
     {
       "key": "Artboard 2.pdf|572862",
       "name": "FINAL PDFS/REVISED PDFS/Artboard 2.pdf"
+    },
+    {
+      "key": "Artboard 1 (1).pdf|535477",
+      "name": "FINAL PDFS/REVISED PDFS/Artboard 1 (1).pdf"
+    },
+    {
+      "key": "Artboard 2 (1).pdf|574259",
+      "name": "FINAL PDFS/REVISED PDFS/Artboard 2 (1).pdf"
+    },
+    {
+      "key": "section 1 pink.pdf|539521",
+      "name": "FINAL PDFS/REVISED PDFS/section 1 pink.pdf"
+    },
+    {
+      "key": "section 2 pink.pdf|579841",
+      "name": "FINAL PDFS/REVISED PDFS/section 2 pink.pdf"
     }
   ]
 };
